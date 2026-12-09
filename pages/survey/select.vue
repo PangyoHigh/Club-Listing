@@ -31,19 +31,6 @@
         no-data-text="검색 결과가 없습니다."
       ></v-autocomplete>
     </div>
-
-    <v-footer
-      style="
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        width: 100vw;
-        border-top: 1px solid #e0e0e0;
-      "
-      class="d-flex flex-column py-1"
-    >
-      <p>개발자 20416이현승</p>
-    </v-footer>
   </div>
 </template>
 
@@ -135,7 +122,7 @@ const items = [
   },
   {
     title: "배구사랑",
-    activity: "배구 경기 베팅 + 스파이크 리시브 체험",
+    activity: "배구 경기 베팅 + 스파이크, 리시브 체험",
     place: "체육관",
     to: "/survey/club/?clubname=배구사랑",
   },
@@ -152,10 +139,10 @@ const items = [
     to: "/survey/club/?clubname=카이로스",
   },
   {
-    title: "픽션 랩",
-    activity: "스토리텔링형 폐교 방탈출",
+    title: "픽션랩",
+    activity: "스토리텔링형 공포 방탈출",
     place: "2-6",
-    to: "/survey/club/?clubname=픽션 랩",
+    to: "/survey/club/?clubname=픽션랩",
   },
   {
     title: "티치스트",
@@ -171,7 +158,7 @@ const items = [
   },
   {
     title: "아뜰리에",
-    activity: "작품 전시와 레이싱 체험",
+    activity: "작품 전시 및 과자집 만들기 + 건축 퀴즈",
     place: "3층 홈베이스",
     to: "/survey/club/?clubname=아뜰리에",
   },

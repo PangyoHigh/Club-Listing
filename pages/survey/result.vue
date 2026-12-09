@@ -50,7 +50,9 @@
           size="small"
           class="rating"
         ></v-rating>
-        <v-card-subtitle class="club-info d-flex align-center justify-center ga-4">
+        <v-card-subtitle
+          class="club-info d-flex align-center justify-center ga-4"
+        >
           <div>
             <div>
               <span class="label">등수:</span>
@@ -97,34 +99,28 @@
     </v-footer>
   </div>
 </template>
-
 <script setup>
-const { $db, $auth } = useNuxtApp();
-const router = useRouter();
+import { onValue, off, ref as dbRef } from "firebase/database";
 
-const list = ref([]);
-const club = ref("");
-const account = ref(null);
+const { $db } = useNuxtApp();
 
-const fetchData = async () => {
-  const clubRef = dbRef($db, "clubs");
-  const surveyData = await new Promise((resolve) => {
-    onValue(clubRef, (snapshot) => resolve(snapshot.val()));
+const list = ref({});
+
+let clubRef;
+
+const fetchData = () => {
+  clubRef = dbRef($db, "clubs");
+
+  onValue(clubRef, (snapshot) => {
+    const data = snapshot.val();
+    if (!data) return;
+
+    const sortedEntries = Object.entries(data).sort(([, a], [, b]) => {
+      return b.totalAccumulation - a.totalAccumulation;
+    });
+
+    list.value = Object.fromEntries(sortedEntries);
   });
-
-  const clubsRef = dbRef($db, "clubs");
-  const clubsData = await new Promise((resolve) => {
-    onValue(clubsRef, (snapshot) => resolve(snapshot.val()));
-  });
-
-  const sortedEntries = Object.entries(surveyData).sort(([, a], [, b]) => {
-    const scoreA = a.totalAccumulation;
-    const scoreB = b.totalAccumulation;
-    return scoreB - scoreA;
-  });
-
-  list.value = Object.fromEntries(sortedEntries);
-  club.value = clubsData;
 };
 
 const getColor = (rank) => {
@@ -141,6 +137,10 @@ const formatter = new Intl.NumberFormat("ko-KR", {
 
 onMounted(() => {
   fetchData();
+});
+
+onUnmounted(() => {
+  if (clubRef) off(clubRef);
 });
 </script>
 

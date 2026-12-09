@@ -71,21 +71,24 @@
         variant="tonal"
         class="review-card"
       >
-        <template v-slot:prepend>
+        <template v-if="review.photoURL" v-slot:prepend>
           <img
-            :src="review.photoURL"
+            :src="
+              review.photoURL ??
+              'https://www.iconpacks.net/icons/2/free-user-icon-3296-thumb.png'
+            "
             class="review-image mr-3"
             style="outline: 1px solid black"
           />
         </template>
-        <template v-slot:title>
+        <template v-if="review.photoURL" v-slot:title>
           <v-card-subtitle>
             {{ review.name }}
           </v-card-subtitle>
-          <v-card-title class="review-text">
-            {{ review.review }}
-          </v-card-title>
         </template>
+        <v-card-text class="review-text">
+          {{ review.review }}
+        </v-card-text>
       </v-card>
     </div>
     <v-card v-else variant="tonal">
@@ -94,7 +97,6 @@
 
     <br /><br />
 
-    
     <v-footer
       style="
         position: absolute;
@@ -190,7 +192,7 @@ const items = {
     place: "컴퓨터실",
   },
   배구사랑: {
-    activity: "배구 경기 베팅 + 스파이크 리시브 체험",
+    activity: "배구 경기 베팅 + 스파이크, 리시브 체험",
     place: "체육관",
   },
   "빛나는 팀": {
@@ -201,8 +203,8 @@ const items = {
     activity: "가치관 기반 교류 행사",
     place: "2-5",
   },
-  "픽션 랩": {
-    activity: "스토리텔링형 폐교 방탈출",
+  픽션랩: {
+    activity: "스토리텔링형 공포 방탈출",
     place: "2-6",
   },
   티치스트: {
@@ -214,7 +216,7 @@ const items = {
     place: "2-8",
   },
   아뜰리에: {
-    activity: "작품 전시와 레이싱 체험",
+    activity: "작품 전시 및 과자집 만들기 + 건축 퀴즈",
     place: "3층 홈베이스",
   },
   네온: {

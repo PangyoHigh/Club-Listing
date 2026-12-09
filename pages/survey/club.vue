@@ -1,163 +1,6 @@
 <template>
-  <div class="page-container mx-4">
-    <v-dialog v-model="loading" persistent width="300">
-      <v-card class="loading-dialog">
-        <v-card-text class="text-center">
-          <v-progress-circular
-            indeterminate
-            color="primary"
-            size="50"
-          ></v-progress-circular>
-          <h3 class="mt-3">로딩중...</h3>
-        </v-card-text>
-      </v-card>
-    </v-dialog>
-
-    <h1 class="text-center club-title">{{ clubName }}</h1>
-    <h3 class="text-center club-infos">
-      {{ items[clubName].place }} · {{ items[clubName].activity }}
-    </h3>
-
-    <div class="review-section text-center">
-      <v-rating
-        v-model="rating"
-        size="x-large"
-        half-increments
-        color="amber"
-      ></v-rating>
-      <v-textarea
-        v-model="review"
-        variant="outlined"
-        placeholder="후기를 남겨주세요"
-        class="review-textarea"
-      ></v-textarea>
-      <v-alert class="text-left">
-        후기를 남기면 학번, 이름, 후기가 공개됩니다. 평점은 공개되지 않습니다.
-      </v-alert>
-      <v-btn
-        v-if="!dialog"
-        color="primary"
-        block
-        variant="tonal"
-        :disabled="dialog"
-        @click="submit"
-      >
-        제출
-      </v-btn>
-    </div>
-
-    <v-dialog v-model="dialog" persistent>
-      <v-card class="confirmation-dialog">
-        <v-card-title class="text-center">설문이 끝났습니다</v-card-title>
-        <v-card-text class="dialog-actions">
-          <v-card
-            variant="tonal"
-            prepend-icon="mdi-link"
-            title="설문 결과 보기"
-            subtitle="다른 동아리 설문 보기"
-            to="/survey/result"
-          ></v-card>
-          <v-card
-            variant="tonal"
-            prepend-icon="mdi-chevron-left"
-            title="돌아가기"
-            to="/survey/select"
-          ></v-card>
-        </v-card-text>
-      </v-card>
-    </v-dialog>
-
-    <v-dialog v-model="notloggedin" persistent>
-      <v-card class="login-dialog">
-        <v-card-text class="text-center">
-          <v-btn
-            @click="login"
-            :loading="loading"
-            color="red"
-            variant="tonal"
-            class="flex-grow-1"
-            height="48"
-          >
-            <v-icon start>mdi-google</v-icon> 판교고 구글 계정으로 로그인하기
-          </v-btn>
-          <v-btn
-            @click="loginWithID"
-            :loading="loading"
-            color="red"
-            variant="tonal"
-            class="flex-grow-1"
-            height="48"
-          >
-            <v-icon start>mdi-account</v-icon> 학번, 이름으로 로그인하기
-          </v-btn>
-        </v-card-text>
-      </v-card>
-    </v-dialog>
-
-    <v-dialog v-model="loginid" persistent>
-      <v-card class="login-dialog">
-        <v-card-text class="text-center d-flex flex-column gap-4">
-          <v-text-field
-            v-model="id"
-            prepend-inner-icon="mdi-id-card"
-            density="compact"
-            label="학번 (예: 10101)"
-            variant="solo"
-            hide-details
-            single-line
-            class="pb-3"
-          ></v-text-field>
-          <v-text-field
-            v-model="name"
-            prepend-inner-icon="mdi-account"
-            density="compact"
-            label="이름"
-            variant="solo"
-            hide-details
-            single-line
-          ></v-text-field>
-
-          <br />
-
-          <div v-if="id && name && !existsStudent(id, name)">
-            <h4 class="mb-2">{{ id }}, {{ name }} 학생이 존재하지 않습니다.</h4>
-          </div>
-          <div v-else-if="id && name && existsStudent(id, name)">
-            <h4 class="mb-2">{{ id }}, {{ name }} 학생이 존재합니다.</h4>
-            <v-btn
-              @click="loginanon(id, name)"
-              color="primary"
-              block
-              variant="tonal"
-            >
-              계속
-            </v-btn>
-          </div>
-
-          <v-btn
-            @click="loginid = false"
-            color="secondary"
-            block
-            variant="tonal"
-          >
-            돌아가기
-          </v-btn>
-        </v-card-text>
-      </v-card>
-    </v-dialog>
-
-    <v-footer
-      style="
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        width: 100vw;
-        border-top: 1px solid #e0e0e0;
-      "
-      class="d-flex flex-column py-1"
-    >
-      <p>개발자 20416이현승</p>
-    </v-footer>
+  <div>
+    <h1>11시 30분이 지났습니다. 설문 참여가 종료되었습니다.</h1>
   </div>
 </template>
 
@@ -194,7 +37,7 @@ const name = ref("");
 
 const { $auth, $db } = useNuxtApp();
 const route = useRoute();
-const clubName = route.query.clubname;
+const clubName = route.query.clubname === '픽션 랩' ? '픽션랩' : route.query.clubname;
 
 const auth = getAuth();
 
@@ -389,7 +232,7 @@ const items = {
     place: "컴퓨터실",
   },
   배구사랑: {
-    activity: "배구 경기 베팅 + 스파이크 리시브 체험",
+    activity: "배구 경기 베팅 + 스파이크, 리시브 체험",
     place: "체육관",
   },
   "빛나는 팀": {
@@ -400,8 +243,8 @@ const items = {
     activity: "가치관 기반 교류 행사",
     place: "2-5",
   },
-  "픽션 랩": {
-    activity: "스토리텔링형 폐교 방탈출",
+  픽션랩: {
+    activity: "스토리텔링형 공포 방탈출",
     place: "2-6",
   },
   티치스트: {
@@ -413,7 +256,7 @@ const items = {
     place: "2-8",
   },
   아뜰리에: {
-    activity: "작품 전시와 레이싱 체험",
+    activity: "작품 전시 및 과자집 만들기 + 건축 퀴즈",
     place: "3층 홈베이스",
   },
   네온: {
